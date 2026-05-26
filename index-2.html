@@ -1,0 +1,627 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Anshul Patel — Web Designer & AI Developer</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;1,400&family=Outfit:wght@300;400;500&display=swap" rel="stylesheet">
+<style>
+*{box-sizing:border-box;margin:0;padding:0}
+:root{
+  --white:#fafaf8;
+  --off:#f3f1ec;
+  --ink:#1a1a1a;
+  --muted:#585858;
+  --faint:#999;
+  --teal:#0d7377;
+  --teal-lt:#e6f3f3;
+  --teal-mid:#a8d4d4;
+  --border:#e0dbd3;
+}
+html{scroll-behavior:smooth}
+body{font-family:'Outfit',sans-serif;font-weight:300;background:#fafaf8;color:#1a1a1a;overflow-x:hidden}
+
+/* NAV */
+nav{
+  position:fixed;top:0;left:0;right:0;z-index:100;
+  display:flex;align-items:center;justify-content:space-between;
+  padding:18px 56px;
+  background:rgba(250,250,248,0.95);
+  backdrop-filter:blur(12px);
+  border-bottom:1px solid #e0dbd3;
+}
+.logo{font-family:'Cormorant Garamond',serif;font-size:1.15rem;font-weight:500;color:#1a1a1a;text-decoration:none}
+.logo span{color:#0d7377}
+.nav-links{display:flex;gap:32px;list-style:none}
+.nav-links a{font-size:0.74rem;letter-spacing:1.3px;text-transform:uppercase;color:#585858;text-decoration:none}
+.nav-links a:hover{color:#0d7377}
+.nav-btn{font-size:0.73rem;letter-spacing:1px;text-transform:uppercase;color:#fff;background:#1a1a1a;padding:10px 22px;border-radius:2px;text-decoration:none}
+.nav-btn:hover{background:#0d7377}
+
+/* HERO */
+.hero{
+  min-height:100vh;
+  display:grid;
+  grid-template-columns:1fr 1fr;
+  align-items:center;
+  gap:48px;
+  padding:100px 56px 60px;
+  max-width:1160px;
+  margin:0 auto;
+}
+.tag-line{
+  display:inline-flex;align-items:center;gap:10px;
+  font-size:0.69rem;letter-spacing:2px;text-transform:uppercase;color:#0d7377;
+  margin-bottom:26px;
+}
+.tag-line::before{content:'';display:block;width:22px;height:1px;background:#0d7377}
+h1{
+  font-family:'Cormorant Garamond',serif;
+  font-size:4.4rem;font-weight:300;line-height:1.07;letter-spacing:-0.5px;
+  margin-bottom:22px;
+}
+h1 em{font-style:italic;color:#0d7377}
+.hero-desc{font-size:0.9rem;color:#585858;line-height:1.9;max-width:380px;margin-bottom:36px}
+.btns{display:flex;gap:12px}
+.btn-a{font-size:0.73rem;letter-spacing:1.2px;text-transform:uppercase;color:#fff;background:#1a1a1a;padding:13px 28px;border-radius:2px;text-decoration:none}
+.btn-a:hover{background:#0d7377}
+.btn-b{font-size:0.73rem;letter-spacing:1.2px;text-transform:uppercase;color:#1a1a1a;padding:13px 28px;border-radius:2px;text-decoration:none;border:1px solid #e0dbd3}
+.btn-b:hover{border-color:#0d7377;color:#0d7377}
+
+/* IDENTITY CARD */
+.card{
+  background:#1a1a1a;border-radius:10px;padding:30px;
+  position:relative;overflow:hidden;
+}
+.card::before{
+  content:'';position:absolute;top:0;right:0;width:200px;height:200px;
+  background:radial-gradient(circle,rgba(13,115,119,0.22) 0%,transparent 70%);
+  pointer-events:none;
+}
+.card-eye{font-size:0.61rem;letter-spacing:2.5px;text-transform:uppercase;color:rgba(255,255,255,0.28);margin-bottom:18px}
+.card-name{font-family:'Cormorant Garamond',serif;font-size:1.65rem;font-weight:400;color:#fff;margin-bottom:4px}
+.card-role{font-size:0.75rem;color:#a8d4d4;margin-bottom:22px;font-weight:300}
+
+/* ECG SVG */
+.ecg-box{margin-bottom:22px}
+.ecg-ghost{stroke:rgba(20,184,184,0.13);stroke-width:1.2;fill:none;stroke-linecap:round;stroke-linejoin:round}
+.ecg-main{
+  stroke:#14b8b8;stroke-width:1.7;fill:none;
+  stroke-linecap:round;stroke-linejoin:round;
+  stroke-dasharray:520;stroke-dashoffset:520;
+  animation:ecgDraw 2s ease forwards 0.6s;
+}
+@keyframes ecgDraw{to{stroke-dashoffset:0}}
+
+.card-stats{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.stat{background:rgba(255,255,255,0.05);border:1px solid rgba(255,255,255,0.07);border-radius:6px;padding:12px 14px}
+.stat-n{font-family:'Cormorant Garamond',serif;font-size:1.45rem;font-weight:400;color:#fff;line-height:1}
+.stat-l{font-size:0.63rem;color:rgba(255,255,255,0.3);margin-top:3px}
+
+/* MARQUEE */
+.marquee{background:#0d7377;overflow:hidden;padding:11px 0}
+.m-track{display:flex;gap:40px;animation:mscroll 22s linear infinite;width:max-content}
+@keyframes mscroll{to{transform:translateX(-50%)}}
+.m-item{
+  font-size:0.67rem;letter-spacing:2px;text-transform:uppercase;
+  color:rgba(255,255,255,0.68);white-space:nowrap;
+  display:flex;align-items:center;gap:16px;
+}
+.m-item::after{content:'·';color:rgba(255,255,255,0.3)}
+
+/* SECTION WRAPPER */
+.section{padding:90px 56px;max-width:1160px;margin:0 auto}
+.eyebrow{
+  font-size:0.66rem;letter-spacing:2.5px;text-transform:uppercase;
+  color:#0d7377;margin-bottom:11px;
+  display:flex;align-items:center;gap:9px;
+}
+.eyebrow::before{content:'';display:block;width:18px;height:1px;background:#0d7377}
+.sec-title{
+  font-family:'Cormorant Garamond',serif;
+  font-size:2.6rem;font-weight:300;letter-spacing:-0.2px;line-height:1.15;
+  margin-bottom:10px;
+}
+.sec-sub{font-size:0.86rem;color:#585858;max-width:400px;line-height:1.82}
+
+/* ABOUT */
+.about-grid{display:grid;grid-template-columns:1.1fr 1fr;gap:52px;align-items:start;margin-top:44px}
+.about-text p{font-size:0.87rem;color:#585858;line-height:1.92;margin-bottom:15px}
+.about-text strong{font-weight:500;color:#1a1a1a}
+.pillars{display:flex;flex-direction:column;gap:2px}
+.pillar{padding:16px 18px;border:1px solid #e0dbd3;border-radius:8px}
+.pillar:hover{border-color:#0d7377;background:#e6f3f3}
+.p-label{font-size:0.63rem;letter-spacing:2px;text-transform:uppercase;color:#0d7377;margin-bottom:4px}
+.p-title{font-size:0.88rem;font-weight:400;color:#1a1a1a;margin-bottom:2px}
+.p-desc{font-size:0.77rem;color:#999;line-height:1.6}
+
+/* SERVICES */
+.svc-section{background:#1a1a1a;position:relative}
+.svc-section::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:1px;
+  background:linear-gradient(90deg,transparent,#0d7377,transparent);
+}
+.svc-inner{max-width:1160px;margin:0 auto;padding:90px 56px}
+.svc-inner .eyebrow{color:#a8d4d4}.svc-inner .eyebrow::before{background:#a8d4d4}
+.svc-inner .sec-title{color:#fff}
+.svc-inner .sec-sub{color:rgba(255,255,255,0.35)}
+.svc-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:1px;margin-top:44px;background:rgba(255,255,255,0.07);border-radius:10px;overflow:hidden}
+.svc-card{background:#1a1a1a;padding:34px 26px;position:relative;overflow:hidden}
+.svc-card:hover{background:#1f1f1f}
+.svc-card::before{
+  content:'';position:absolute;top:0;left:0;right:0;height:2px;
+  background:#0d7377;transform:scaleX(0);transform-origin:left;
+  transition:transform 0.3s ease;
+}
+.svc-card:hover::before{transform:scaleX(1)}
+.svc-num{font-family:'Cormorant Garamond',serif;font-size:2.5rem;font-weight:300;color:rgba(255,255,255,0.05);line-height:1;margin-bottom:14px}
+.svc-card h3{font-size:0.94rem;font-weight:400;color:#fff;margin-bottom:9px}
+.svc-card p{font-size:0.78rem;color:rgba(255,255,255,0.35);line-height:1.78;margin-bottom:18px}
+.svc-price{font-size:0.67rem;letter-spacing:1.5px;text-transform:uppercase;color:#a8d4d4}
+
+/* WORK */
+.work-grid{display:grid;grid-template-columns:1fr 1fr;gap:18px;margin-top:44px}
+.work-card{border:1px solid #e0dbd3;border-radius:10px;overflow:hidden;background:#fafaf8}
+.work-card:hover{transform:translateY(-4px);box-shadow:0 16px 40px rgba(0,0,0,0.08)}
+.work-thumb{
+  height:195px;
+  display:flex;align-items:center;justify-content:center;
+  position:relative;overflow:hidden;
+}
+.thumb-text{
+  font-family:'Cormorant Garamond',serif;
+  font-size:3.5rem;font-weight:300;
+  color:rgba(255,255,255,0.15);
+  letter-spacing:-1px;
+  user-select:none;
+}
+.thumb-tag{
+  position:absolute;bottom:14px;left:16px;
+  font-size:0.64rem;letter-spacing:1.5px;text-transform:uppercase;
+  color:rgba(255,255,255,0.45);
+}
+.work-body{padding:18px 22px}
+.work-cat{font-size:0.63rem;letter-spacing:2px;text-transform:uppercase;color:#0d7377;margin-bottom:5px}
+.work-body h3{font-size:0.92rem;font-weight:400;color:#1a1a1a;margin-bottom:5px}
+.work-body p{font-size:0.78rem;color:#585858;line-height:1.72}
+.work-link{display:inline-flex;align-items:center;gap:5px;margin-top:10px;font-size:0.74rem;color:#0d7377;text-decoration:none}
+.work-link:hover{gap:9px}
+
+/* SKILLS */
+.skills-grid{display:grid;grid-template-columns:1fr 1.1fr;gap:60px;margin-top:44px;align-items:start}
+.skill-title{font-size:0.63rem;letter-spacing:2px;text-transform:uppercase;color:#999;margin-bottom:18px}
+.bar-row{margin-bottom:14px}
+.bar-top{display:flex;justify-content:space-between;font-size:0.78rem;color:#585858;margin-bottom:5px}
+.bar-bg{height:2px;background:#e0dbd3;border-radius:2px;overflow:hidden}
+.bar-fill{height:100%;background:#0d7377;transform:scaleX(0);transform-origin:left;transition:transform 1.1s cubic-bezier(0.16,1,0.3,1)}
+.bar-fill.go{transform:scaleX(1)}
+.tags{display:flex;flex-wrap:wrap;gap:7px}
+.tag{font-size:0.74rem;color:#585858;border:1px solid #e0dbd3;padding:5px 12px;border-radius:2px}
+.tag:hover{border-color:#0d7377;color:#0d7377}
+
+/* TESTIMONIALS */
+.testi-section{background:#f3f1ec}
+.testi-inner{max-width:1160px;margin:0 auto;padding:90px 56px}
+.testi-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;margin-top:44px}
+.testi-card{background:#fafaf8;border:1px solid #e0dbd3;border-radius:10px;padding:26px 22px}
+.testi-card:hover{border-color:#a8d4d4;transform:translateY(-2px)}
+.t-line{width:18px;height:2px;background:#0d7377;margin-bottom:14px}
+.t-text{font-size:0.83rem;color:#585858;line-height:1.84;font-style:italic;margin-bottom:18px}
+.t-author{display:flex;align-items:center;gap:9px}
+.t-init{width:32px;height:32px;border-radius:50%;background:#e6f3f3;color:#0d7377;display:flex;align-items:center;justify-content:center;font-size:0.69rem;font-weight:500;flex-shrink:0}
+.t-name{font-size:0.8rem;font-weight:500;color:#1a1a1a}
+.t-role{font-size:0.67rem;color:#999;margin-top:1px}
+
+/* CONTACT */
+.contact-grid{display:grid;grid-template-columns:1fr 1fr;gap:68px;align-items:center;margin-top:44px}
+.contact-left p{font-size:0.86rem;color:#585858;line-height:1.9;margin-top:13px}
+.contact-right{display:flex;flex-direction:column;gap:11px}
+.c-item{display:flex;align-items:center;gap:13px;padding:15px 17px;border:1px solid #e0dbd3;border-radius:10px;text-decoration:none;color:#1a1a1a}
+.c-item:hover{border-color:#0d7377;background:#e6f3f3}
+.c-icon{width:32px;height:32px;border-radius:7px;background:#e6f3f3;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+.c-icon svg{width:13px;height:13px;stroke:#0d7377;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
+.c-label{font-size:0.62rem;letter-spacing:1.5px;text-transform:uppercase;color:#0d7377;margin-bottom:2px}
+.c-val{font-size:0.83rem;color:#1a1a1a;font-weight:400}
+
+/* FOOTER */
+footer{border-top:1px solid #e0dbd3;padding:22px 56px;display:flex;justify-content:space-between;align-items:center}
+.f-name{font-family:'Cormorant Garamond',serif;font-size:0.88rem;color:#585858}
+.f-links{display:flex;gap:22px}
+.f-links a{font-size:0.68rem;letter-spacing:1px;text-transform:uppercase;color:#999;text-decoration:none}
+.f-links a:hover{color:#0d7377}
+
+/* FADE IN */
+.fade{opacity:0;transform:translateY(16px);transition:opacity 0.65s ease,transform 0.65s ease}
+.fade.show{opacity:1;transform:none}
+
+/* MOBILE */
+@media(max-width:820px){
+  nav{padding:14px 20px}
+  .nav-links{display:none}
+  .hero{grid-template-columns:1fr;padding:90px 20px 50px;gap:30px;min-height:auto}
+  h1{font-size:2.8rem}
+  .section,.svc-inner,.testi-inner{padding:70px 20px}
+  .about-grid,.skills-grid,.contact-grid{grid-template-columns:1fr;gap:28px}
+  .svc-grid,.work-grid,.testi-grid{grid-template-columns:1fr}
+  footer{padding:18px 20px;flex-direction:column;gap:10px;text-align:center}
+}
+</style>
+</head>
+<body>
+
+<!-- NAV -->
+<nav>
+  <a class="logo" href="#">Anshul <span>Patel</span></a>
+  <ul class="nav-links">
+    <li><a href="#about">About</a></li>
+    <li><a href="#services">Services</a></li>
+    <li><a href="#work">Work</a></li>
+    <li><a href="#skills">Skills</a></li>
+    <li><a href="#testimonials">Reviews</a></li>
+  </ul>
+  <a class="nav-btn" href="#contact">Hire Me</a>
+</nav>
+
+<!-- HERO -->
+<div class="hero">
+  <div>
+    <div class="tag-line">Available for Projects</div>
+    <h1>Designing Digital<br>Presence that<br><em>Builds Trust.</em></h1>
+    <p class="hero-desc">Web Designer &amp; AI Developer from Jabalpur. With a clinical healthcare background, I bring precision and credibility to every digital project I build.</p>
+    <div class="btns">
+      <a class="btn-a" href="#work">View Work</a>
+      <a class="btn-b" href="#contact">Get in Touch</a>
+    </div>
+  </div>
+  <div>
+    <div class="card">
+      <p class="card-eye">Identity</p>
+      <h2 class="card-name">Anshul Patel</h2>
+      <p class="card-role">ECG Technician &nbsp;&middot;&nbsp; Web Designer &nbsp;&middot;&nbsp; AI Developer</p>
+      <div class="ecg-box">
+        <svg viewBox="0 0 300 44" width="100%" height="44" xmlns="http://www.w3.org/2000/svg">
+          <path class="ecg-ghost" d="M0,22 L14,22 C17,22 19,17 21,15 C23,13 25,22 27,22 L34,22 L36,20 L38,30 L40,4 L42,40 L44,22 L46,22 C49,22 51,28 53,29 C55,31 57,22 59,22 L74,22 C77,22 79,17 81,15 C83,13 85,22 87,22 L94,22 L96,20 L98,30 L100,4 L102,40 L104,22 L106,22 C109,22 111,28 113,29 C115,31 117,22 119,22 L136,22 C139,22 141,17 143,15 C145,13 147,22 149,22 L156,22 L158,20 L160,30 L162,4 L164,40 L166,22 L168,22 C171,22 173,28 175,29 C177,31 179,22 181,22 L300,22"/>
+          <path class="ecg-main" d="M0,22 L14,22 C17,22 19,17 21,15 C23,13 25,22 27,22 L34,22 L36,20 L38,30 L40,4 L42,40 L44,22 L46,22 C49,22 51,28 53,29 C55,31 57,22 59,22 L74,22 C77,22 79,17 81,15 C83,13 85,22 87,22 L94,22 L96,20 L98,30 L100,4 L102,40 L104,22 L106,22 C109,22 111,28 113,29 C115,31 117,22 119,22 L136,22 C139,22 141,17 143,15 C145,13 147,22 149,22 L156,22 L158,20 L160,30 L162,4 L164,40 L166,22 L168,22 C171,22 173,28 175,29 C177,31 179,22 181,22 L300,22"/>
+        </svg>
+      </div>
+      <div class="card-stats">
+        <div class="stat"><div class="stat-n">5+</div><div class="stat-l">Projects</div></div>
+        <div class="stat"><div class="stat-n">3</div><div class="stat-l">Services</div></div>
+        <div class="stat"><div class="stat-n">21</div><div class="stat-l">Years Old</div></div>
+        <div class="stat"><div class="stat-n">MP</div><div class="stat-l">Based In</div></div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- MARQUEE -->
+<div class="marquee">
+  <div class="m-track">
+    <span class="m-item">Web Design</span>
+    <span class="m-item">AI Tools</span>
+    <span class="m-item">Brand Identity</span>
+    <span class="m-item">Healthcare Sector</span>
+    <span class="m-item">Local Businesses</span>
+    <span class="m-item">Clinics</span>
+    <span class="m-item">Landing Pages</span>
+    <span class="m-item">Startups</span>
+    <span class="m-item">Web Design</span>
+    <span class="m-item">AI Tools</span>
+    <span class="m-item">Brand Identity</span>
+    <span class="m-item">Healthcare Sector</span>
+    <span class="m-item">Local Businesses</span>
+    <span class="m-item">Clinics</span>
+    <span class="m-item">Landing Pages</span>
+    <span class="m-item">Startups</span>
+  </div>
+</div>
+
+<!-- ABOUT -->
+<div id="about">
+<div class="section">
+  <p class="eyebrow fade">About</p>
+  <h2 class="sec-title fade">Where Clinical Precision<br>Meets Digital Design.</h2>
+  <div class="about-grid fade">
+    <div class="about-text">
+      <p>I'm a 21-year-old <strong>ECG Technician at NSCB Medical College, Jabalpur</strong> — and a self-taught web designer and AI developer building a serious freelance practice on the side.</p>
+      <p>My healthcare background means I genuinely understand <strong>doctors, clinics, and medical professionals</strong> — their need for credibility, patient trust, and a clean professional image. That context makes my work different from every other designer you'll meet.</p>
+      <p>I build <strong>clean, conversion-focused websites, AI tools, and brand identities</strong> for local businesses, healthcare professionals, and entrepreneurs who want to grow their digital presence with intention.</p>
+    </div>
+    <div class="pillars">
+      <div class="pillar">
+        <p class="p-label">Healthcare Background</p>
+        <p class="p-title">ECG Technician · NSCB Medical College</p>
+        <p class="p-desc">Clinical precision and trust-first thinking in every project.</p>
+      </div>
+      <div class="pillar">
+        <p class="p-label">Technical Skills</p>
+        <p class="p-title">Web Design · AI Development · Branding</p>
+        <p class="p-desc">Self-taught, shipping real work with modern tools.</p>
+      </div>
+      <div class="pillar">
+        <p class="p-label">Content Creation</p>
+        <p class="p-title">Indian Youth &amp; Family Storytelling</p>
+        <p class="p-desc">Authentic content around real experiences — coming soon.</p>
+      </div>
+      <div class="pillar">
+        <p class="p-label">Location</p>
+        <p class="p-title">Jabalpur, MP · Remote Friendly</p>
+        <p class="p-desc">Serving Central India and clients online.</p>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- SERVICES -->
+<div class="svc-section" id="services">
+<div class="svc-inner">
+  <p class="eyebrow fade">Services</p>
+  <h2 class="sec-title fade">What I Build for You.</h2>
+  <p class="sec-sub fade">Focused, purposeful work — no bloat, no templates.</p>
+  <div class="svc-grid fade">
+    <div class="svc-card">
+      <div class="svc-num">01</div>
+      <h3>Web Design &amp; Landing Pages</h3>
+      <p>Clean, fast, mobile-first websites for clinics, businesses and startups. Built to earn trust and convert visitors into clients.</p>
+      <span class="svc-price">From &#8377;2,999</span>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">02</div>
+      <h3>AI Tools &amp; Automation</h3>
+      <p>Custom AI chatbots, content generators, and workflows — built to save you hours and scale your operation intelligently.</p>
+      <span class="svc-price">Custom Pricing</span>
+    </div>
+    <div class="svc-card">
+      <div class="svc-num">03</div>
+      <h3>Logo &amp; Brand Identity</h3>
+      <p>Professional logos, color systems, and brand kits that make your business look credible across every platform.</p>
+      <span class="svc-price">From &#8377;999</span>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- WORK -->
+<div id="work">
+<div class="section">
+  <p class="eyebrow fade">Portfolio</p>
+  <h2 class="sec-title fade">Selected Work.</h2>
+  <p class="sec-sub fade">Real projects designed with precision and purpose.</p>
+  <div class="work-grid fade">
+
+    <div class="work-card">
+      <div class="work-thumb" style="background:linear-gradient(135deg,#0a3d40,#0d7377)">
+        <span class="thumb-text">AP</span>
+        <span class="thumb-tag">Personal Branding</span>
+      </div>
+      <div class="work-body">
+        <p class="work-cat">Personal Branding</p>
+        <h3>Personal Portfolio — Anshul Patel</h3>
+        <p>Medical-inspired, minimal portfolio built to attract freelance clients and establish credibility online.</p>
+        <a class="work-link" href="#">View Project &#8594;</a>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-thumb" style="background:linear-gradient(135deg,#063040,#0d7377)">
+        <span class="thumb-text">Clinic</span>
+        <span class="thumb-tag">Web Design</span>
+      </div>
+      <div class="work-body">
+        <p class="work-cat">Web Design</p>
+        <h3>Clinic Landing Page</h3>
+        <p>Trust-building landing page for a local medical clinic — appointments, credibility signals, professional feel.</p>
+        <a class="work-link" href="#">View Project &#8594;</a>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-thumb" style="background:linear-gradient(135deg,#141428,#1e2060)">
+        <span class="thumb-text">AI</span>
+        <span class="thumb-tag">AI Tool</span>
+      </div>
+      <div class="work-body">
+        <p class="work-cat">AI Tool</p>
+        <h3>AI Content Assistant</h3>
+        <p>AI-powered tool for healthcare professionals — generates medical content and patient education in seconds.</p>
+        <a class="work-link" href="#">View Project &#8594;</a>
+      </div>
+    </div>
+
+    <div class="work-card">
+      <div class="work-thumb" style="background:linear-gradient(135deg,#1c1000,#7c4200)">
+        <span class="thumb-text">Brand</span>
+        <span class="thumb-tag">Identity Kit</span>
+      </div>
+      <div class="work-body">
+        <p class="work-cat">Brand Identity</p>
+        <h3>Medivault AI — Brand Kit</h3>
+        <p>Complete visual identity for a healthcare AI brand — logo, color system, and business cards.</p>
+        <a class="work-link" href="#">View Project &#8594;</a>
+      </div>
+    </div>
+
+  </div>
+</div>
+</div>
+
+<!-- SKILLS -->
+<div id="skills">
+<div class="section">
+  <p class="eyebrow fade">Expertise</p>
+  <h2 class="sec-title fade">Skills &amp; Tools.</h2>
+  <div class="skills-grid fade">
+    <div>
+      <p class="skill-title">Core Proficiency</p>
+      <div class="bar-row">
+        <div class="bar-top"><span>Web Design (HTML/CSS)</span><span>85%</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:85%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top"><span>UI / UX Design</span><span>75%</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:75%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top"><span>AI Tools &amp; Automation</span><span>70%</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:70%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top"><span>Logo &amp; Brand Identity</span><span>72%</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:72%"></div></div>
+      </div>
+      <div class="bar-row">
+        <div class="bar-top"><span>JavaScript / React</span><span>60%</span></div>
+        <div class="bar-bg"><div class="bar-fill" style="width:60%"></div></div>
+      </div>
+    </div>
+    <div>
+      <p class="skill-title">Tools &amp; Platforms</p>
+      <div class="tags">
+        <span class="tag">Figma</span>
+        <span class="tag">VS Code</span>
+        <span class="tag">Replit</span>
+        <span class="tag">Claude AI</span>
+        <span class="tag">ChatGPT</span>
+        <span class="tag">HTML5</span>
+        <span class="tag">CSS3</span>
+        <span class="tag">JavaScript</span>
+        <span class="tag">React</span>
+        <span class="tag">Tailwind CSS</span>
+        <span class="tag">Canva</span>
+        <span class="tag">GitHub</span>
+        <span class="tag">Framer</span>
+        <span class="tag">Notion</span>
+        <span class="tag">Zapier</span>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- TESTIMONIALS -->
+<div class="testi-section" id="testimonials">
+<div class="testi-inner">
+  <p class="eyebrow fade">Testimonials</p>
+  <h2 class="sec-title fade">What Clients Say.</h2>
+  <div class="testi-grid fade">
+    <div class="testi-card">
+      <div class="t-line"></div>
+      <p class="t-text">"Anshul delivered a clean, professional website within days. His healthcare background clearly showed — he understood exactly what patients and doctors look for online."</p>
+      <div class="t-author">
+        <div class="t-init">DR</div>
+        <div>
+          <p class="t-name">Dr. Ramesh Verma</p>
+          <p class="t-role">General Physician, Jabalpur</p>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="t-line"></div>
+      <p class="t-text">"Got my full brand identity done — logo, colors, the complete kit. It now looks like a real brand. Very professional work at a price that made sense for a small business."</p>
+      <div class="t-author">
+        <div class="t-init">PK</div>
+        <div>
+          <p class="t-name">Priya Kaur</p>
+          <p class="t-role">Business Owner, Jabalpur</p>
+        </div>
+      </div>
+    </div>
+    <div class="testi-card">
+      <div class="t-line"></div>
+      <p class="t-text">"The AI tool he built saves our team several hours every week. Simple, reliable, and he explained everything clearly. Would hire again without hesitation."</p>
+      <div class="t-author">
+        <div class="t-init">SM</div>
+        <div>
+          <p class="t-name">Suresh Mehta</p>
+          <p class="t-role">Digital Marketing, MP</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- CONTACT -->
+<div id="contact">
+<div class="section">
+  <div class="contact-grid fade">
+    <div class="contact-left">
+      <p class="eyebrow">Let's Work Together</p>
+      <h2 class="sec-title">Have a project<br>in mind?</h2>
+      <p>Whether you need a website, brand identity, or an AI tool — reach out directly and let's build something together.</p>
+    </div>
+    <div class="contact-right">
+      <a class="c-item" href="tel:9407030656">
+        <div class="c-icon">
+          <svg viewBox="0 0 24 24"><path d="M22 16.92v3a2 2 0 01-2.18 2 19.79 19.79 0 01-8.63-3.07A19.5 19.5 0 013.28 5.18a2 2 0 012-2.18h3a2 2 0 012 1.72c.127.96.361 1.903.7 2.81a2 2 0 01-.45 2.11L9.91 10.91a16 16 0 006.18 6.18l1.27-1.27a2 2 0 012.11-.45c.907.339 1.85.573 2.81.7A2 2 0 0122 16.92z"/></svg>
+        </div>
+        <div>
+          <p class="c-label">Phone / WhatsApp</p>
+          <p class="c-val">+91 9407030656</p>
+        </div>
+      </a>
+      <a class="c-item" href="mailto:anshulpatel.dev@gmail.com">
+        <div class="c-icon">
+          <svg viewBox="0 0 24 24"><path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z"/><polyline points="22,6 12,13 2,6"/></svg>
+        </div>
+        <div>
+          <p class="c-label">Email</p>
+          <p class="c-val">anshulpatel.dev@gmail.com</p>
+        </div>
+      </a>
+      <a class="c-item" href="https://www.linkedin.com/in/anshul-patel-4862663a1" target="_blank">
+        <div class="c-icon">
+          <svg viewBox="0 0 24 24"><path d="M16 8a6 6 0 016 6v7h-4v-7a2 2 0 00-4 0v7h-4v-7a6 6 0 016-6z"/><rect x="2" y="9" width="4" height="12"/><circle cx="4" cy="4" r="2"/></svg>
+        </div>
+        <div>
+          <p class="c-label">LinkedIn</p>
+          <p class="c-val">linkedin.com/in/anshul-patel</p>
+        </div>
+      </a>
+      <div class="c-item" style="cursor:default">
+        <div class="c-icon">
+          <svg viewBox="0 0 24 24"><path d="M21 10c0 7-9 13-9 13s-9-6-9-13a9 9 0 0118 0z"/><circle cx="12" cy="10" r="3"/></svg>
+        </div>
+        <div>
+          <p class="c-label">Location</p>
+          <p class="c-val">Jabalpur, Madhya Pradesh</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+</div>
+
+<!-- FOOTER -->
+<footer>
+  <span class="f-name">Anshul Patel &middot; 2025</span>
+  <div class="f-links">
+    <a href="#about">About</a>
+    <a href="#services">Services</a>
+    <a href="#work">Work</a>
+    <a href="#contact">Contact</a>
+  </div>
+</footer>
+
+<script>
+var obs = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){ e.target.classList.add('show'); }
+  });
+},{threshold:0.07});
+document.querySelectorAll('.fade').forEach(function(el){ obs.observe(el); });
+
+var bobs = new IntersectionObserver(function(entries){
+  entries.forEach(function(e){
+    if(e.isIntersecting){
+      e.target.querySelectorAll('.bar-fill').forEach(function(b){ b.classList.add('go'); });
+    }
+  });
+},{threshold:0.15});
+document.querySelectorAll('.skills-grid').forEach(function(el){ bobs.observe(el); });
+</script>
+
+</body>
+</html>
